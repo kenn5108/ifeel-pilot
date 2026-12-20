@@ -50,3 +50,13 @@ async def test_pilot(hass: HomeAssistant):
     names = sorted(s.entity_id for s in hass.states.async_all() if "ifeel_pilot" in s.entity_id)
     print("\n".join(names))
     assert await hass.config_entries.async_unload(e.entry_id)
+
+async def test_fallback_last_temp(hass: HomeAssistant):
+    async_mock_service(hass, "remote", "send_command")
+    hass.states.async_set("sensor.ch1_t", "21.9"); hass.states.async_set("sensor.roommind_ch1_target", "20.5")
+    hass.states.async_set("remote.rm1", "on"); _climate(hass)
+    e = MockConfigEntry(domain=DOMAIN, data=DATA); e.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(e.entry_id); await hass.async_block_till_done()
+    hass.states.async_set("sensor.ch1_t", "unknown"); await hass.async_block_till_done()
+    assert hass.states.get("sensor.ifeel_pilot_chambre_1_etat").state == "repos"
+    assert await hass.config_entries.async_unload(e.entry_id)

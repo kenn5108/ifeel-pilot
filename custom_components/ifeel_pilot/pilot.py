@@ -20,7 +20,7 @@ from .const import (
     CONF_BAND_HIGH, CONF_BAND_LOW, CONF_CLIMATE, CONF_FALLBACK_TARGET, CONF_GROUP, CONF_KEEPALIVE,
     CONF_MIN_OFF, CONF_MIN_ON, CONF_NAME, CONF_PROFILE, CONF_REMOTE, CONF_ROOM_SENSOR, CONF_STAGGER,
     CONF_TARGET_SENSOR, CONF_WINDOW_SENSOR, DEFAULTS, DOMAIN, SAVE_EVERY_S, SENSOR_MAX_AGE_S,
-    SIGNAL_UPDATE, TICK_SECONDS,
+    SIGNAL_UPDATE, TICK_SECONDS, FALLBACK_MAX_AGE_S,
 )
 from .controller import PROFILES, Decision, Inputs, RoomController, Settings
 
@@ -71,12 +71,15 @@ class RoomPilot:
         self._unsubs: list = []
         self._last_save = 0.0
         self._lock = asyncio.Lock()
+        self._last_good: tuple[float, float] | None = None  # (epoch, °C)
 
     # ------------------------------------------------------------------ cycle de vie
     async def async_start(self) -> None:
         data = await self._store.async_load() or {}
         self.stats = RoomStats.from_dict(data.get("stats"))
         self.enabled = data.get("enabled", True)
+        if data.get("last_temp"):
+            self._last_good = tuple(data["last_temp"])
         if data.get("profile") in PROFILES:
             self.profile = data["profile"]
         watched = [e for e in (self.room_sensor, self.climate, self.target_sensor, self.window_sensor) if e]
@@ -95,7 +98,8 @@ class RoomPilot:
         await self._save()
 
     async def _save(self) -> None:
-        await self._store.async_save({"stats": self.stats.to_dict(), "enabled": self.enabled, "profile": self.profile})
+        await self._store.async_save({"stats": self.stats.to_dict(), "enabled": self.enabled, "profile": self.profile,
+                                     "last_temp": list(self._last_good) if self._last_good else None})
         self._last_save = time.time()
 
     # ------------------------------------------------------------------ commandes des entités
@@ -133,7 +137,11 @@ class RoomPilot:
             if (dt_util.utcnow() - seen).total_seconds() > SENSOR_MAX_AGE_S or not 5 <= temp <= 35:
                 temp = None
         if temp is not None:
+            self._last_good = (now, temp)
             self.slope.add(now, temp)
+        elif self._last_good and now - self._last_good[0] < FALLBACK_MAX_AGE_S:
+            # sonde muette (ex. juste après un redémarrage) : dernière valeur connue
+            temp = self._last_good[1]
         self.room_temp = temp
 
         target = None
