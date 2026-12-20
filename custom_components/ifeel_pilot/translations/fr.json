@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nouvelle pièce",
+        "description": "Le split doit rester en chauffage avec sa consigne fixe (21 °C conseillé). iFeel Pilot ne change jamais la consigne : il pilote le split par la température I-FEEL.",
+        "data": {
+          "name": "Nom de la pièce",
+          "room_sensor": "Sonde de température de la pièce (Zigbee)",
+          "climate": "Split AUX (entité climate ESPHome)",
+          "remote": "Émetteur IR (Broadlink)",
+          "target_sensor": "Cible fournie par RoomMind (capteur « target temp »)",
+          "fallback_target": "Cible de secours",
+          "window_sensor": "Capteur de fenêtre (optionnel)",
+          "group": "Groupe extérieur partagé (même nom pour les splits d'un même groupe)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ce split est déjà piloté."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages",
+        "data": {
+          "room_sensor": "Sonde de température de la pièce (Zigbee)",
+          "climate": "Split AUX (entité climate ESPHome)",
+          "remote": "Émetteur IR (Broadlink)",
+          "target_sensor": "Cible fournie par RoomMind (capteur « target temp »)",
+          "fallback_target": "Cible de secours",
+          "window_sensor": "Capteur de fenêtre (optionnel)",
+          "group": "Groupe extérieur partagé (même nom pour les splits d'un même groupe)",
+          "profile": "Profil de puissance",
+          "band_low": "Démarrer quand la pièce passe sous cible −",
+          "band_high": "Arrêter quand la pièce prévue dépasse cible +",
+          "min_on_min": "Durée minimale de chauffe",
+          "min_off_min": "Durée minimale de repos",
+          "stagger_min": "Décalage de démarrage entre pièces",
+          "keepalive_s": "Renvoi I-FEEL toutes les"
+        }
+      }
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "doux": "Doux (ménage l'inverter)",
+        "normal": "Normal",
+        "boost": "Boost (remonte vite)"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New room",
+        "description": "Keep the split in heat mode with a fixed setpoint. iFeel Pilot only sends I-FEEL temperatures.",
+        "data": {
+          "name": "Room name",
+          "room_sensor": "Room temperature sensor",
+          "climate": "AUX split (ESPHome climate)",
+          "remote": "IR blaster (Broadlink)",
+          "target_sensor": "Target from RoomMind (target temp sensor)",
+          "fallback_target": "Fallback target",
+          "window_sensor": "Window sensor (optional)",
+          "group": "Shared outdoor unit group"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "room_sensor": "Room temperature sensor",
+          "climate": "AUX split (ESPHome climate)",
+          "remote": "IR blaster (Broadlink)",
+          "target_sensor": "Target from RoomMind (target temp sensor)",
+          "fallback_target": "Fallback target",
+          "window_sensor": "Window sensor (optional)",
+          "group": "Shared outdoor unit group",
+          "profile": "Power profile",
+          "band_low": "Start below target −",
+          "band_high": "Stop when predicted above target +",
+          "min_on_min": "Minimum run time",
+          "min_off_min": "Minimum off time",
+          "stagger_min": "Start stagger between rooms",
+          "keepalive_s": "Resend I-FEEL every"
+        }
+      }
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "doux": "Soft",
+        "normal": "Normal",
+        "boost": "Boost"
+      }
+    }
+  }
+}

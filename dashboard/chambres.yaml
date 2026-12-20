@@ -1,0 +1,148 @@
+# Tableau de bord iFeel Pilot — à coller dans un tableau de bord en mode « Éditeur YAML »
+title: Chambres
+views:
+  - title: Chambres
+    path: chambres
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Chambre 1
+            icon: mdi:bed
+            badges:
+              - type: entity
+                entity: sensor.ifeel_pilot_chambre_1_etat
+                show_state: true
+                color: orange
+          - type: tile
+            entity: sensor.a1_chambre_1_temperature_temperature
+            name: Pièce
+            grid_options: {columns: 4}
+          - type: tile
+            entity: sensor.ifeel_pilot_chambre_1_cible
+            name: Cible
+            grid_options: {columns: 4}
+          - type: tile
+            entity: sensor.ifeel_pilot_chambre_1_ecart_a_la_cible
+            name: Écart
+            grid_options: {columns: 4}
+          - type: history-graph
+            title: 12 dernières heures
+            hours_to_show: 12
+            entities:
+              - entity: sensor.a1_chambre_1_temperature_temperature
+                name: Pièce
+              - entity: sensor.ifeel_pilot_chambre_1_cible
+                name: Cible
+              - entity: sensor.ifeel_pilot_chambre_1_temperature_prevue
+                name: Prévue
+          - type: entities
+            title: Aujourd'hui
+            entities:
+              - entity: sensor.ifeel_pilot_chambre_1_confort_aujourd_hui
+                name: Temps dans ±0,5 °C
+              - entity: sensor.ifeel_pilot_chambre_1_ecart_moyen_aujourd_hui
+                name: Écart moyen
+              - entity: sensor.ifeel_pilot_chambre_1_cycles_aujourd_hui
+                name: Cycles
+              - entity: sensor.ifeel_pilot_chambre_1_chauffe_aujourd_hui
+                name: Temps de chauffe
+              - entity: sensor.ifeel_pilot_chambre_1_dernier_cycle
+                name: Dernier cycle
+              - entity: sensor.ifeel_pilot_chambre_1_bilan_d_hier
+                name: Hier
+          - type: entities
+            title: Réglages
+            entities:
+              - entity: switch.ifeel_pilot_chambre_1_pilotage
+              - entity: select.ifeel_pilot_chambre_1_profil_de_puissance
+              - entity: climate.a1_clim_chambre_1_clim_chambre_1
+                name: Split (laisser en chauffage, consigne fixe)
+              - type: attribute
+                entity: sensor.ifeel_pilot_chambre_1_etat
+                attribute: raison
+                name: Pourquoi
+          - type: entities
+            title: Ce que la pièce a appris
+            state_color: false
+            entities:
+              - entity: sensor.ifeel_pilot_chambre_1_depassement_moyen
+                name: Dépassement après arrêt
+              - entity: sensor.ifeel_pilot_chambre_1_creux_moyen
+                name: Creux après démarrage
+              - entity: sensor.ifeel_pilot_chambre_1_vitesse_de_chauffe
+              - entity: sensor.ifeel_pilot_chambre_1_vitesse_de_refroidissement
+              - entity: sensor.ifeel_pilot_chambre_1_anticipation_a_l_arret
+              - entity: sensor.ifeel_pilot_chambre_1_duree_moyenne_de_chauffe
+      - type: grid
+        cards:
+          - type: heading
+            heading: Chambre 2
+            icon: mdi:bed
+            badges:
+              - type: entity
+                entity: sensor.ifeel_pilot_chambre_2_etat
+                show_state: true
+                color: orange
+          - type: tile
+            entity: sensor.a1_chambre_2_temperature_temperature
+            name: Pièce
+            grid_options: {columns: 4}
+          - type: tile
+            entity: sensor.ifeel_pilot_chambre_2_cible
+            name: Cible
+            grid_options: {columns: 4}
+          - type: tile
+            entity: sensor.ifeel_pilot_chambre_2_ecart_a_la_cible
+            name: Écart
+            grid_options: {columns: 4}
+          - type: history-graph
+            title: 12 dernières heures
+            hours_to_show: 12
+            entities:
+              - entity: sensor.a1_chambre_2_temperature_temperature
+                name: Pièce
+              - entity: sensor.ifeel_pilot_chambre_2_cible
+                name: Cible
+              - entity: sensor.ifeel_pilot_chambre_2_temperature_prevue
+                name: Prévue
+          - type: entities
+            title: Aujourd'hui
+            entities:
+              - entity: sensor.ifeel_pilot_chambre_2_confort_aujourd_hui
+                name: Temps dans ±0,5 °C
+              - entity: sensor.ifeel_pilot_chambre_2_ecart_moyen_aujourd_hui
+                name: Écart moyen
+              - entity: sensor.ifeel_pilot_chambre_2_cycles_aujourd_hui
+                name: Cycles
+              - entity: sensor.ifeel_pilot_chambre_2_chauffe_aujourd_hui
+                name: Temps de chauffe
+              - entity: sensor.ifeel_pilot_chambre_2_dernier_cycle
+                name: Dernier cycle
+              - entity: sensor.ifeel_pilot_chambre_2_bilan_d_hier
+                name: Hier
+          - type: entities
+            title: Réglages
+            entities:
+              - entity: switch.ifeel_pilot_chambre_2_pilotage
+              - entity: select.ifeel_pilot_chambre_2_profil_de_puissance
+              - entity: climate.a1_clim_chambre_2_clim_chambre_2
+                name: Split (laisser en chauffage, consigne fixe)
+              - type: attribute
+                entity: sensor.ifeel_pilot_chambre_2_etat
+                attribute: raison
+                name: Pourquoi
+          - type: entities
+            title: Ce que la pièce a appris
+            state_color: false
+            entities:
+              - entity: sensor.ifeel_pilot_chambre_2_depassement_moyen
+                name: Dépassement après arrêt
+              - entity: sensor.ifeel_pilot_chambre_2_creux_moyen
+                name: Creux après démarrage
+              - entity: sensor.ifeel_pilot_chambre_2_vitesse_de_chauffe
+              - entity: sensor.ifeel_pilot_chambre_2_vitesse_de_refroidissement
+              - entity: sensor.ifeel_pilot_chambre_2_anticipation_a_l_arret
+              - entity: sensor.ifeel_pilot_chambre_2_duree_moyenne_de_chauffe

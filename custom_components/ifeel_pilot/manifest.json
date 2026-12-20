@@ -1,0 +1,13 @@
+{
+  "domain": "ifeel_pilot",
+  "name": "iFeel Pilot",
+  "codeowners": ["@kenn5108"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/kenn5108/ifeel-pilot",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/kenn5108/ifeel-pilot/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
